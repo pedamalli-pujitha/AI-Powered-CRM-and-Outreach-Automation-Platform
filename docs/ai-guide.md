@@ -226,33 +226,7 @@ Generates energetic, direct, peer-to-peer outreach emails to startup founders an
 3. Verify output adheres to the 80–150 word limit.
 
 ---
-### 6.5 Error Diagnosis Prompt
-
-- **Template name:** Error Diagnosis Prompt
-- **File:** `ai/prompts/error_diagnosis_v1.md`
-- **Version:** `v1`
-
-#### Purpose
-Analyzes error information to identify the likely root cause and suggest a corrective action.
-
-#### Input Variables
-- `component_name`
-- `redacted_stack_trace`
-- `redacted_payload_snapshot`
-
-#### Output Fields
-- `likely_root_cause` — likely cause of the error.
-- `confidence` — numeric score between 0.0 and 1.0.
-- `suggested_action` — recommended corrective action.
-- `is_transient` — boolean indicating whether the error may be temporary.
-
-#### Safe Modification Procedures
-1. Preserve all expected input and output fields.
-2. Redact sensitive information before analysis.
-3. Use only available evidence and avoid unsupported conclusions.
-4. Validate the output structure after modifying the prompt.
-
-### 6.6 Prompt Inventory and Scope (AI-21)
+### 6.5 Prompt Inventory and Scope (AI-21)
 
 The following prompt templates are documented in this guide:
 
@@ -262,14 +236,13 @@ The following prompt templates are documented in this guide:
 | `tone_hr.md` | Tone Variant Prompt | Corporate Recruiters & HR | `1.0.0` |
 | `tone_tpo.md` | Tone Variant Prompt | College Placement Officers | `1.0.0` |
 | `tone_founder.md` | Tone Variant Prompt | Startup Founders & CEOs | `1.0.0` |
-| `error_diagnosis_v1.md` | Error Diagnosis Prompt | Error Analysis | `v1` |
 
 Supporting infrastructure files:
 - `__init__.py` — Prompt loader (`load_prompt`) and version constants.
 - `CHANGELOG.md` — Prompt version history and release logs.
 - `.gitkeep` — Directory placeholder.
 
-### 6.7 Confidence and Classification
+### 6.6 Confidence and Classification
 
 The email draft output schema (`contracts/ai-schemas/draft_output.json`) defines `confidence_note` as a string describing factual grounding and draft appropriateness. It does not define a numeric confidence score or a classification field.
 
